@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:14
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+
+  web:
+    build: . # 현재 폴더의 Dockerfile을 사용하여 이미지를 빌드
+    command: bash -c "rm -f tmp/pids/server.pid && bundle exec rails s -p 3000 -b '0.0.0.0'"
+    volumes:
+      - .:/app # 내 컴퓨터의 코드를 컨테이너와 실시간으로 동기화
+    ports:
+      - "3000:3000" # 내 컴퓨터의 3000번 포트를 컨테이너의 3000번 포트와 연결
+    depends_on:
+      - db # db 서비스가 시작된 후에 web 서비스를 시작
+    environment:
+      DATABASE_HOST: db
+      DATABASE_USER: postgres
+      DATABASE_PASSWORD: password
+
+volumes:
+  postgres_data:

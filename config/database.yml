@@ -1,0 +1,17 @@
+# 이것이 100% 올바른 내용입니다.
+
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  host: <%= ENV.fetch("DATABASE_HOST") %>      # docker-compose가 'db'라는 값을 줌
+  username: <%= ENV.fetch("DATABASE_USER") %>  # docker-compose가 'postgres'라는 값을 줌
+  password: <%= ENV.fetch("DATABASE_PASSWORD") %> # docker-compose가 'password'라는 값을 줌
+
+development:
+  <<: *default
+  database: rubyonrails_development
+
+test:
+  <<: *default
+  database: rubyonrails_test
